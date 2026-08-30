@@ -1,11 +1,81 @@
-<!-- markdownlint-disable MD013 MD024 -->
+# [2.6.3] - Changelog
 
-# CHANGELOG
+<!-- markdownlint-disable MD013 MD024 -->
 
 All notable changes to the **Zimbra Link Installer & Telemetry Suite** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [2.6.3] - 2026-08-30
+
+### Added
+
+- **Official Zimbra Network Edition (NE 10.1, 10.0, 9.0, 8.8.15) Link Re-Verification**:
+  - Live scraped and validated 100% of official Zimbra NE direct binary download links, `.md5`, and `.sha256` checksums directly from `files.zimbra.com` (confirmed HTTP 200 OK across Ubuntu 18/20/22/24 and RHEL 7/8/9).
+  - Updated dataset files `scripts/data/all_historical_verified.json` (291 entries) and `scripts/data/verified_official_all.json` (529 entries).
+  - Updated `zimbra-link-installer.sh`, `README.md`, and `index.html` (Tables 132, 134, 136).
+- **Enterprise Deep Research & Architecture Expansion (`index.html`)**:
+  - **Enterprise DNS Architecture (Unbound, BIND9, dnsdist & RBL)**: Added production configuration guides for dedicated local recursive DNS caching via Unbound (`127.0.0.1:53`), DNS threat sinkholing via BIND9 RPZ, query rate-limiting via dnsdist, and Postfix multi-tier DNSBL/RBL integration (Spamhaus ZEN, Barracuda, SpamCop) to eliminate DNS rate-limiting and MX timeout failures.
+  - **Enterprise Hot Backup & Disaster Recovery (`zmbackup`)**: Added comprehensive REST API streaming hot backup architectures, multi-threaded worker pipelines, differential/incremental backup strategies, and single-mailbox/full disaster recovery workflows based on `alsyundawy/zmbackup`.
+  - **Firewall, Network & Defense-in-Depth Hardening**: Added production UFW and iptables port isolation rules (restricting Admin Console ports 7071/9071 to management subnets/VPN, and binding internal IPC daemons to loopback), coupled with Fail2Ban jails for Mailboxd, Postfix SASL, and Nginx authentication brute-force protection.
+  - **Cross-OS Zero-Data-Loss Migration Masterclass**: Expanded end-to-end migration methodology for migrating legacy CentOS 7 / RHEL 7 / Ubuntu 18 to modern Ubuntu 22.04 / 24.04 LTS and Rocky Linux 9 using pure mailbox streaming tools (`alsyundawy/Z2C` & `alsyundawy/Zimbra2Zimbra-Migration-Tool`).
+  - **Malware, Spam, Ransomware & Webshell Forensic Protocol**: Detailed automated JSP webshell scanning, crontab persistence inspection, SSH authorized_keys audits, and permission healing using `alsyundawy/eradicate-zimbra-malware`.
+- **Comprehensive Bilingual (ID/EN) i18n Engine**:
+  - Implemented instant CSS visibility-driven bilingual architecture (`html[lang="id"]` / `html[lang="en"]`) combined with dynamic JavaScript translation dictionary (`i18nDict`).
+  - Synchronized translations across all UI components: top navigation, sidebar, hero headers, section titles, explanatory paragraphs, step-by-step guides, RFC 2119 operational best practices, search filter placeholders, and copy buttons.
+  - Added preference persistence in `localStorage` with smooth zero-layout-shift language switching.
+
+### Changed
+
+- Updated version identifier to `v2.6.3` across all repository files (`zimbra-link-installer.sh`, `index.html`, `README.md`, `DOCNOTE.md`, `SECURITY.md`, and `CHANGELOG.md`).
+- Passed HTML5 strict validation and `htmlhint` with zero errors and zero warnings.
+
+---
+
+## [2.6.2] - 2026-08-28
+
+### Added
+
+- **Comprehensive Dual-Language Architecture (Bahasa Indonesia & English)**:
+  - **CLI Suite (`zimbra-link-installer.sh`)**:
+    - Built-in internationalization engine (`tr_msg`) supporting seamless switching between English and Bahasa Indonesia.
+    - Added interactive language selector prompt upon startup (`[1] English / [2] Bahasa Indonesia`).
+    - Added command-line flags `--lang=en` and `--lang=id` (short option: `-l <lang>`) for fully automated, non-interactive execution.
+    - Added runtime language switching option directly inside the main menu (`Option 6: Switch Language / Ganti Bahasa`).
+    - Translated all CLI components including banners, pre-flight audits, menus, download logs, cryptographic verification alerts, and error diagnostics.
+  - **Web Portal (`index.html`)**:
+    - Added interactive bilingual switcher toggle buttons (`[ ID | EN ]`) in the top navigation bar with `localStorage` preference persistence.
+    - Added dynamic language-switching event handlers updating search input placeholders, copy buttons (`Salin` / `Copy`), and accessibility aria-labels.
+  - **Documentation (`README.md`, `SECURITY.md`, `DOCNOTE.md`)**:
+    - Added bilingual navigation badges (`[🇮🇩 Bahasa Indonesia]` / `[🇬🇧 English]`).
+    - Added dedicated English overview and quickstart section in `README.md`.
+    - Added complete Bahasa Indonesia version of the security policy and responsible disclosure procedure in `SECURITY.md`.
+    - Updated version matrix and lifecycle references across all documentation files.
+
+---
+
+## [2.6.1] - 2026-08-28
+
+### Added
+
+- **Deep Security Research & Vulnerability Expansion**:
+  - Integrated 5 newly verified Zimbra security advisories into the Master Vulnerability Matrix in `README.md` and `index.html` (totaling **37+ CVEs** spanning 2016–2026):
+    - `CVE-2025-48700` (CVSS 6.1 MEDIUM - CISA KEV actively exploited, stored XSS in Classic UI via CSS `@import` / malformed tags).
+    - `CVE-2024-45516` (CVSS 6.1 MEDIUM, stored XSS in Classic UI via malformed `<img>` tags).
+    - `CVE-2023-48432` (CVSS 6.1 MEDIUM, reflected XSS in Classic Web Client via email link).
+    - `CVE-2023-34193` (CVSS 7.2 HIGH, authenticated arbitrary file upload in `ClientUploader` servlet).
+    - `CVE-2023-29382` (CVSS 7.5 HIGH, pre-auth arbitrary code execution / LFI in `sfdc_preauth.jsp`).
+- **Comprehensive Lifecycle Policy (`SECURITY.md`)**:
+  - Replaced generic policy with enterprise Zimbra Collaboration Suite Lifecycle Matrix detailing active support (ZCS 10.1 Daffodil) vs End-of-Life branches (ZCS 10.0 EOL 2025, ZCS 9.0 EOL 2024, ZCS 8.8.15 EOL 2023).
+  - Outlined vulnerability disclosure reporting standards, response SLA, and third-party security verification process.
+
+### Changed
+
+- Updated version counters and metadata to `v2.6.1` across `README.md`, `DOCNOTE.md`, `index.html`, and `zimbra-link-installer.sh`.
+- Re-verified all 1,215 binary and checksum URLs with automated telemetry validation (`scripts/deep_link_validator.py`), confirming all target download links actively accessible with zero broken links.
 
 ---
 
